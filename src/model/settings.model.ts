@@ -12,7 +12,7 @@ const settingsSchema = new Schema<ISettings>(
     ownerID: {
       type: String,
       required: true,
-      nique: true,
+      unique: true,
     },
     businessName: {
       type: String,

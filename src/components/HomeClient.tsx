@@ -7,7 +7,7 @@ function HomeClient({ email }: { email: string }) {
   const [loading, setLoading] = useState(false);
   const handleLogin = () => {
     setLoading(true);
-    window.location.href = `${process.env.NEXT_PUBLIC_APP_URL}/api/auth/login`;
+    window.location.href = "/api/auth/login";
   };
 
   const [open, setOpen] = useState(false);
@@ -29,12 +29,12 @@ function HomeClient({ email }: { email: string }) {
   }, [popupRef]);
 
   const handleLogout = () => {
-    window.location.href = `${process.env.NEXT_PUBLIC_APP_URL}/api/auth/logout`;
+    window.location.href = "/api/auth/logout";
   };
 
   const navigate = useRouter();
   return (
-    <div className="min-h-screen bg-linear-to-br from-white-400 to-white-400 text-zinc-900 overflow-x-hidden">
+    <div className="min-h-screen bg-linear-to-br from-white to-zinc-50 text-zinc-900 overflow-x-hidden">
       <motion.div
         className="fixed top-0 left-0 w-full z-50 backdrop-blur-md bg-white/70 border-b border-zinc-200"
         initial={{ opacity: 0, y: -30 }}
@@ -222,7 +222,7 @@ function HomeClient({ email }: { email: string }) {
             more complex issues.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 ">
-            <div className="bg-white-200 rounded-lg shadow-md p-6 hover:scale-110 transition">
+            <div className="bg-white rounded-lg shadow-md p-6 hover:scale-110 transition">
               <h3 className="text-xl font-semibold mb-4 ">24/7 Availability</h3>
               <p className="text-zinc-500">
                 Support AI is always available to assist your customers,
@@ -230,7 +230,7 @@ function HomeClient({ email }: { email: string }) {
                 day.
               </p>
             </div>
-            <div className="bg-white-200 rounded-lg shadow-md p-6 hover:scale-110 transition">
+            <div className="bg-white rounded-lg shadow-md p-6 hover:scale-110 transition">
               <h3 className="text-xl font-semibold mb-4">
                 Seamless Integration
               </h3>
@@ -239,7 +239,7 @@ function HomeClient({ email }: { email: string }) {
                 including email, chat, and social media platforms.
               </p>
             </div>
-            <div className="bg-white-200 rounded-lg shadow-md p-6 hover:scale-110 transition">
+            <div className="bg-white rounded-lg shadow-md p-6 hover:scale-110 transition">
               <h3 className="text-xl font-semibold mb-4">
                 Human-like Responses
               </h3>

@@ -1,14 +1,16 @@
 import EmbedClient from "@/components/EmbedClient";
 import { getSession } from "@/lib/getSession";
-import React from "react";
+import { redirect } from "next/navigation";
 
-async function page() {
+async function EmbedPage() {
   const session = await getSession();
-  return (
-    <>
-      <EmbedClient ownerID={session?.user?.user?.id!} />
-    </>
-  );
+  const ownerID = session?.user?.user?.id;
+
+  if (!ownerID) {
+    redirect("/");
+  }
+
+  return <EmbedClient ownerID={ownerID} />;
 }
 
-export default page;
+export default EmbedPage;

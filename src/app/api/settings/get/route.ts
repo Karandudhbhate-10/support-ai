@@ -7,16 +7,16 @@ export async function POST(req: NextRequest) {
     const { ownerID } = await req.json();
     if (!ownerID) {
       return NextResponse.json(
-        { message: "owner id is required " },
+        { message: "owner id is required" },
         { status: 400 }
       );
     }
-    await connectDb;
+    await connectDb();
     const settings = await Settings.findOne({ ownerID });
     return NextResponse.json(settings);
   } catch (error) {
     return NextResponse.json(
-      { message: `seeting error${error}` },
+      { message: `settings error: ${error}` },
       { status: 500 }
     );
   }

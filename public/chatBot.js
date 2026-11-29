@@ -1,7 +1,19 @@
 (function () {
-  const api_url = "https://support-ai-puce.vercel.app/api/chat";
-
   const scriptTag = document.currentScript;
+  if (!scriptTag) {
+    console.error("Could not locate chatbot script tag.");
+    return;
+  }
+
+  let api_url = "https://support-ai-puce.vercel.app/api/chat";
+  try {
+    if (scriptTag.src) {
+      api_url = new URL("/api/chat", scriptTag.src).toString();
+    }
+  } catch {
+    // Fallback to default api_url
+  }
+
   const ownerId = scriptTag.getAttribute("data-owner-id");
 
   if (!ownerId) {
@@ -9,7 +21,7 @@
     return;
   }
 
-  // 👉 Inject styles
+  // Inject styles
   const style = document.createElement("style");
   style.innerHTML = `
     .chat-msg {
@@ -111,11 +123,12 @@
     flexDirection: "column",
     overflow: "hidden",
     fontFamily: "system-ui, sans-serif",
+    zIndex: "1000",
   });
 
   chatWindow.innerHTML = `
     <div style="background:#000;color:#fff;padding:12px;font-size:14px;display:flex;justify-content:space-between;">
-      <span> Customer Support</span>
+      <span>Customer Support</span>
       <span id="chat-close" style="cursor:pointer;">✕</span>
     </div>
   `;
@@ -131,7 +144,7 @@
   const inputContainer = document.createElement("div");
   inputContainer.style.display = "flex";
   inputContainer.style.padding = "10px";
-  inputContainer.style.borderTop = "1px solid #eeaea";
+  inputContainer.style.borderTop = "1px solid #eaeaea";
 
   const inputField = document.createElement("input");
   inputField.addEventListener("keydown", (e) => {
@@ -185,7 +198,11 @@
     const msg = document.createElement("div");
     msg.className = `chat-msg ${type}`;
 
-    msg.innerHTML = `<div class="bubble">${text}</div>`;
+    const bubble = document.createElement("div");
+    bubble.className = "bubble";
+    bubble.textContent = text;
+
+    msg.appendChild(bubble);
     messagesContainer.appendChild(msg);
     messagesContainer.scrollTop = messagesContainer.scrollHeight;
     return msg;
@@ -222,8 +239,8 @@
 
       messagesContainer.removeChild(typingMsg);
 
-      addMessage(data?.reply || "⚠️ No response", "bot");
-    } catch (error) {
+      addMessage(data?.reply || data?.message || "⚠️ No response", "bot");
+    } catch {
       messagesContainer.removeChild(typingMsg);
       addMessage("⚠️ Server error", "bot");
     }

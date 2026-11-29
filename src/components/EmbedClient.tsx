@@ -8,7 +8,7 @@ function EmbedClient({ ownerID }: { ownerID: string }) {
   const [copied, setCopied] = React.useState(false);
   const embedCode = `
   <script
-      src="${process.env.NEXT_PUBLIC_APP_URL}/chatBot.js"
+      src="${process.env.NEXT_PUBLIC_APP_URL || ""}/chatBot.js"
       data-owner-id="${ownerID}"
   ></script>`;
   const handleCopy = () => {
@@ -103,7 +103,7 @@ function EmbedClient({ ownerID }: { ownerID: string }) {
               1. Copy the above code snippet to your clipboard.
             </li>
             <li className="mb-3">
-              2. Paste it into your website's HTML just before the closing{" "}
+              2. Paste it into your website&apos;s HTML just before the closing{" "}
               <code>&lt;/body&gt;</code> tag.
             </li>
             <li className="mb-3">

@@ -31,6 +31,10 @@ function DashboardClient({ ownerID }: { ownerID: string }) {
         }),
       });
 
+      if (!result.ok) {
+        throw new Error("Failed to save settings");
+      }
+
       await result.json();
 
       // 👉 simulate better UX delay (2 sec)
@@ -63,6 +67,7 @@ function DashboardClient({ ownerID }: { ownerID: string }) {
           if (!res.ok) return;
 
           const data = await res.json();
+          if (!data) return;
 
           setBusinessName(data.businessName || "");
           setSupportEmail(data.supportEmail || "");
