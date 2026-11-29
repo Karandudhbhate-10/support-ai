@@ -134,38 +134,64 @@ function EmbedClient({ ownerID }: { ownerID: string }) {
               {/* 🔥 PREVIEW AREA */}
               <div
                 id="chatbot-preview"
-                className="relative h-[300px] bg-zinc-100 flex items-center justify-center"
+                className="relative h-[360px] bg-gradient-to-br from-zinc-100 to-zinc-200/70 flex items-center justify-center"
               >
                 {/* 🔥 Chatbot Preview */}
-                <div className="absolute bottom-4 right-4 scale-90 origin-bottom-right">
-                  <div className="w-[260px] rounded-xl shadow-lg overflow-hidden bg-white">
+                <div className="absolute bottom-5 right-5 scale-90 origin-bottom-right">
+                  <div className="w-[290px] rounded-2xl border border-zinc-900/10 shadow-2xl overflow-hidden bg-white">
                     {/* Header */}
-                    <div className="bg-black text-white text-sm px-3 py-2 flex justify-between items-center">
-                      <span>Customer Support</span>
-                      <span className="cursor-pointer">✕</span>
+                    <div className="bg-gradient-to-br from-zinc-900 to-zinc-950 text-white px-4 py-3 flex justify-between items-center border-b border-white/10">
+                      <div className="flex items-center gap-2.5">
+                        <div className="w-7 h-7 rounded-lg bg-white/10 border border-white/15 flex items-center justify-center text-xs font-semibold">
+                          AI
+                        </div>
+                        <div>
+                          <div className="text-xs font-semibold leading-tight">
+                            Customer Support
+                          </div>
+                          <div className="flex items-center gap-1 text-[10px] text-zinc-400 mt-0.5">
+                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                            <span>Online • AI Assistant</span>
+                          </div>
+                        </div>
+                      </div>
+                      <span className="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center text-xs text-zinc-300 cursor-pointer">
+                        ✕
+                      </span>
                     </div>
 
                     {/* Messages */}
-                    <div className="p-3 space-y-2 bg-zinc-50 text-xs">
-                      <div className="bg-zinc-200 text-zinc-800 px-2 py-1 rounded-lg w-fit">
-                        hi! how can I help you?
+                    <div className="p-3 space-y-2.5 bg-gradient-to-b from-zinc-50 to-zinc-100/80 text-xs">
+                      <div className="bg-white border border-zinc-200 text-zinc-800 px-3 py-2 rounded-2xl rounded-bl-sm w-fit shadow-xs">
+                        Hi 👋 How can I help you today?
                       </div>
 
-                      <div className="bg-black text-white px-2 py-1 rounded-lg w-fit ml-auto">
-                        what is the return policy?
+                      <div className="bg-gradient-to-br from-zinc-800 to-zinc-950 text-white px-3 py-2 rounded-2xl rounded-br-sm w-fit ml-auto shadow-xs">
+                        What is the return policy?
                       </div>
+
                       <div className="flex">
-                        <div className="bg-zinc-200 text-zinc-800 px-2 py-1 rounded-lg max-w-[80%]">
+                        <div className="bg-white border border-zinc-200 text-zinc-800 px-3 py-2 rounded-2xl rounded-bl-sm max-w-[85%] shadow-xs">
                           We offer a 7-day refund policy from the date of
                           purchase.
                         </div>
                       </div>
                     </div>
+
+                    {/* Input */}
+                    <div className="p-2.5 bg-white border-t border-zinc-200">
+                      <div className="flex items-center justify-between bg-zinc-100 border border-zinc-200 rounded-xl px-3 py-1.5 text-[11px] text-zinc-400">
+                        <span>Ask a question...</span>
+                        <span className="w-6 h-6 rounded-lg bg-zinc-950 text-white flex items-center justify-center text-[10px]">
+                          ➤
+                        </span>
+                      </div>
+                    </div>
                   </div>
 
                   {/* Floating Button */}
-                  <div className="mt-2 flex justify-end">
-                    <div className="w-10 h-10 rounded-full bg-black flex items-center justify-center shadow-md">
+                  <div className="mt-3 flex justify-end">
+                    <div className="w-11 h-11 rounded-full bg-gradient-to-br from-zinc-800 to-zinc-950 text-white flex items-center justify-center shadow-lg border border-white/15">
                       💬
                     </div>
                   </div>

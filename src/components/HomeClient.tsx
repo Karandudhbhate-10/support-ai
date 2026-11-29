@@ -152,51 +152,69 @@ function HomeClient({ email }: { email: string }) {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5, delay: 0.3 }}
           >
-            <div className=" relative rounded-2xl bg-white shadow-2xl border border-zinc-200 p-6 max-w-md">
-              <div className="text-sm text-zinc-500 mb-4">
-                Live Chat Preview
-              </div>
-
-              <div className="space-y-4">
-                {/* LEFT MESSAGE (BOT) */}
-                <div className="flex items-start gap-2">
-                  <div className="w-8 h-8 rounded-full bg-zinc-200 flex items-center justify-center text-xs font-semibold">
-                    AI
+            <div className="relative rounded-2xl bg-white shadow-2xl border border-zinc-200/90 max-w-md">
+              <div className="rounded-2xl overflow-hidden">
+                <div className="bg-gradient-to-br from-zinc-900 to-zinc-950 text-white px-5 py-3.5 flex items-center justify-between border-b border-white/10">
+                  <div className="flex items-center gap-2.5">
+                    <div className="w-8 h-8 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-xs font-semibold">
+                      AI
+                    </div>
+                    <div>
+                      <div className="text-sm font-semibold leading-tight">
+                        Support AI
+                      </div>
+                      <div className="flex items-center gap-1.5 text-[11px] text-zinc-400 mt-0.5">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                        <span>Live Chat Preview</span>
+                      </div>
+                    </div>
                   </div>
-
-                  <div className="bg-zinc-100 text-sm px-4 py-2 rounded-2xl rounded-tl-sm max-w-[75%]">
-                    Hi 👋 How can I help you today?
-                  </div>
+                  <span className="text-xs px-2.5 py-1 rounded-full bg-white/10 text-zinc-300">
+                    24/7
+                  </span>
                 </div>
 
-                {/* RIGHT MESSAGE (USER) */}
-                <div className="flex justify-end">
-                  <div className="bg-black text-white text-sm px-4 py-2 rounded-2xl rounded-tr-sm max-w-[75%]">
-                    I want to know about pricing.
-                  </div>
-                </div>
+                <div className="p-5 space-y-4 bg-gradient-to-b from-zinc-50/80 to-white">
+                  {/* LEFT MESSAGE (BOT) */}
+                  <div className="flex items-start gap-2.5">
+                    <div className="w-8 h-8 rounded-full bg-zinc-200/80 border border-zinc-300/60 flex items-center justify-center text-xs font-semibold shrink-0">
+                      AI
+                    </div>
 
-                {/* LEFT MESSAGE */}
-                <div className="flex items-start gap-2">
-                  <div className="w-8 h-8 rounded-full bg-zinc-200 flex items-center justify-center text-xs font-semibold">
-                    AI
+                    <div className="bg-white border border-zinc-200 text-sm px-4 py-2.5 rounded-2xl rounded-tl-sm max-w-[78%] shadow-xs">
+                      Hi 👋 How can I help you today?
+                    </div>
                   </div>
 
-                  <div className="bg-zinc-100 text-sm px-4 py-2 rounded-2xl rounded-tl-sm max-w-[75%]">
-                    Sure! We offer flexible plans based on your needs 🚀
+                  {/* RIGHT MESSAGE (USER) */}
+                  <div className="flex justify-end">
+                    <div className="bg-gradient-to-br from-zinc-800 to-zinc-950 text-white text-sm px-4 py-2.5 rounded-2xl rounded-tr-sm max-w-[78%] shadow-xs">
+                      I want to know about pricing.
+                    </div>
                   </div>
-                </div>
 
-                {/* RIGHT MESSAGE */}
-                <div className="flex justify-end">
-                  <div className="bg-black text-white text-sm px-4 py-2 rounded-2xl rounded-tr-sm max-w-[75%]">
-                    That sounds great!
+                  {/* LEFT MESSAGE */}
+                  <div className="flex items-start gap-2.5">
+                    <div className="w-8 h-8 rounded-full bg-zinc-200/80 border border-zinc-300/60 flex items-center justify-center text-xs font-semibold shrink-0">
+                      AI
+                    </div>
+
+                    <div className="bg-white border border-zinc-200 text-sm px-4 py-2.5 rounded-2xl rounded-tl-sm max-w-[78%] shadow-xs">
+                      Sure! We offer flexible plans based on your needs 🚀
+                    </div>
+                  </div>
+
+                  {/* RIGHT MESSAGE */}
+                  <div className="flex justify-end">
+                    <div className="bg-gradient-to-br from-zinc-800 to-zinc-950 text-white text-sm px-4 py-2.5 rounded-2xl rounded-tr-sm max-w-[78%] shadow-xs">
+                      That sounds great!
+                    </div>
                   </div>
                 </div>
               </div>
               <motion.div
-                className="absolute -bottom-6 -right-6 w-10 h-10 rounded-full bg-black text-white flex items-center justify-center shadow-lg cursor-pointer"
-                animate={{ y: [0, -12, 0] }}
+                className="absolute -bottom-5 -right-5 w-11 h-11 rounded-full bg-gradient-to-br from-zinc-800 to-zinc-950 text-white flex items-center justify-center shadow-xl border border-white/15 cursor-pointer"
+                animate={{ y: [0, -10, 0] }}
                 transition={{
                   repeat: Infinity,
                   duration: 3,
